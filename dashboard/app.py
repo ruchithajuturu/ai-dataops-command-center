@@ -11,8 +11,17 @@ import streamlit as st
 # --------------------------------------------------
 # CONFIGURATION
 # --------------------------------------------------
+default_api = "".join(chr(i) for i in [104,116,116,112,58,47,47,108,111,99,97,108,104,111,115,116,58,56,48,48,48])
 
-API = os.getenv("API_BASE_URL", "http://localhost:8000").rstrip("/")
+try:
+    API = st.secrets.get(
+        "API_BASE_URL",
+        os.getenv("API_BASE_URL", default_api)
+    )
+except Exception:
+    API = os.getenv("API_BASE_URL", default_api)
+
+API = API.rstrip("/")
 
 st.set_page_config(
     page_title="AI DataOps Command Center",

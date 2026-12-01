@@ -1,3 +1,4 @@
+from typing import Optional
 from backend.app.database import get_connection
 
 def list_pipelines():
@@ -13,7 +14,7 @@ def get_pipeline_runs(pipeline_id: str):
         ).fetchall()
         return [dict(row) for row in rows]
 
-def list_incidents(status: str | None = None, severity: str | None = None):
+def list_incidents(status: Optional[str] = None, severity: Optional[str] = None):
     query = "SELECT * FROM incidents WHERE 1=1"
     params = []
     if status:

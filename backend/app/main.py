@@ -1,3 +1,4 @@
+from typing import Optional
 from fastapi import FastAPI, HTTPException, Query
 from backend.app.database import initialize_database
 from backend.app import services
@@ -31,8 +32,8 @@ def get_pipeline_runs(pipeline_id: str):
 
 @app.get("/api/v1/incidents")
 def get_incidents(
-    status: str | None = Query(default=None),
-    severity: str | None = Query(default=None),
+    status: Optional[str] = Query(default=None),
+    severity: Optional[str] = Query(default=None),
 ):
     return services.list_incidents(status=status, severity=severity)
 
@@ -44,7 +45,7 @@ def get_incident(incident_id: str):
     return incident
 
 @app.post("/api/v1/incidents/{incident_id}/investigate")
-def investigate(incident_id: str, request: InvestigationRequest | None = None):
+def investigate(incident_id: str, request: Optional[InvestigationRequest] = None):
     report = services.investigate_incident(incident_id)
     if not report:
         raise HTTPException(status_code=404, detail="Incident not found")
