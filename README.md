@@ -2,6 +2,18 @@
 
 An AI-powered DataOps platform designed to monitor data pipelines, detect incidents, investigate failures, and support data engineering operations.
 
+\<details> \</details>
+
+## 🚀 Live Demo
+
+**Live Dashboard:** [AI DataOps Command Center](https://ai-dataops-command-center-dashboard.streamlit.app/)
+
+**Backend API:** [FastAPI Documentation](https://ai-dataops-command-center.onrender.com/docs)
+
+**GitHub Repository:** [Source Code](https://github.com/ruchithajuturu/ai-dataops-command-center)
+
+Explore the live dashboard to monitor data pipelines, track execution metrics, review incidents, and investigate pipeline failures.
+
 ## Project Overview
 
 The AI DataOps Command Center combines data engineering, backend development, observability, and AI-assisted incident investigation in one platform.
