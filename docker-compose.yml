@@ -1,0 +1,26 @@
+services:
+  api:
+    build: .
+    command: sh -c "python scripts/generate_data.py && uvicorn backend.app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_PATH: data/dataops.db
+    volumes:
+      - dataops-data:/app/data
+
+  dashboard:
+    build: .
+    command: streamlit run dashboard/app.py --server.address 0.0.0.0
+    ports:
+      - "8501:8501"
+    environment:
+      API_BASE_URL: http://api:8000
+      DATABASE_PATH: data/dataops.db
+    depends_on:
+      - api
+    volumes:
+      - dataops-data:/app/data
+
+volumes:
+  dataops-data:
