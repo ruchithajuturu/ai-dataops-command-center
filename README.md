@@ -23,7 +23,21 @@ A DataOps monitoring and incident investigation platform built to help data engi
 - [Open API health endpoint](https://ai-dataops-command-center.onrender.com/health)
 - [Explore interactive API documentation](https://ai-dataops-command-center.onrender.com/docs)
 
-> **Availability note:** The dashboard depends on the hosted FastAPI service. The Render free service may take time to wake after inactivity. If the dashboard reports a connection timeout, open the API health endpoint first, allow the service to respond, and then refresh the dashboard. A timeout means the dashboard did not receive an API response within its configured wait period; it does not by itself prove that the dashboard code is broken.
+## Dashboard connection troubleshooting
+
+The Streamlit dashboard calls the hosted FastAPI backend to load its metrics, pipelines, and incidents. The current dashboard code uses a 5-second request timeout. If the API does not respond within that period, the dashboard displays a connection error such as `Read timed out (read timeout=5)`.
+
+When this happens:
+
+1. Open the [API health endpoint](https://ai-dataops-command-center.onrender.com/health) in a new browser tab.
+2. Wait for the Render service to wake if it has been idle, then refresh the health endpoint.
+3. Once the health endpoint responds, return to the dashboard and click **Refresh dashboard** or reload the page.
+4. If the health endpoint continues to fail, check the Render service status and deployment logs.
+5. Confirm the Streamlit app's `API_BASE_URL` secret is set to `https://ai-dataops-command-center.onrender.com` (without an extra path).
+
+A timeout means the dashboard did not receive an API response within its configured wait period; it does not by itself prove that the Streamlit application is broken. Render's free service may take time to wake after inactivity. If timeouts continue after the service wakes, the API request timeout and backend performance should be reviewed.
+
+> **Deployment note:** The Gemini investigation endpoint has been implemented and tested locally. Confirm that the latest backend code has been deployed to Render before expecting `POST /api/v1/incidents/{incident_id}/investigate/ai` to appear in the hosted API documentation.
 
 ## Project Overview
 
